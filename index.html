@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社バクティ｜広告代理店｜神戸・御幸通</title>
+<meta name="description" content="株式会社バクティは兵庫県神戸市中央区の広告代理店です。広告出稿・メディアプランニング、クリエイティブ制作、デジタルマーケティング、ブランディングまで、事業の成果に向き合います。">
+<meta name="theme-color" content="#0C2A24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="株式会社バクティ｜広告代理店｜神戸・御幸通">
+<meta property="og:description" content="広告は、献身である。神戸から、届けたい相手を想い続ける広告会社。">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C2A24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23E7E4DA' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='10' r='2.6' fill='%23B78A3A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   株式会社バクティ ブランドサイト
+   Palette : 深緑（港の緑青）× 石灰 × 真鍮
+   Type    : Shippori Mincho B1 / Zen Kaku Gothic New / Barlow Condensed
+   ============================================================ */
+
+:root{
+  --green-900:#0C2A24;
+  --green-800:#123B31;
+  --green-600:#2C5A4C;
+  --patina:#7FA893;
+  --brass:#B78A3A;
+  --brass-lt:#D6AC5E;
+  --stone:#E7E4DA;
+  --paper:#F7F5F0;
+  --ink:#12100E;
+  --ink-60:rgba(18,16,14,.62);
+
+  --mincho:"Shippori Mincho B1",serif;
+  --gothic:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --latin:"Barlow Condensed",sans-serif;
+
+  --pad:clamp(20px,5vw,72px);
+  --gutter:clamp(56px,10vw,140px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--gothic);font-weight:400;line-height:1.95;
+  letter-spacing:.04em;font-size:15px;overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px;}
+
+.en{font-family:var(--latin);letter-spacing:.24em;text-transform:uppercase;font-weight:500;}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad);}
+section{position:relative;}
+.anchor{scroll-margin-top:76px;}
+
+/* ---------- 縦のスパイン（署名要素／PC） ---------- */
+.spine{
+  position:fixed;left:26px;top:0;height:100vh;width:22px;z-index:40;
+  display:none;flex-direction:column;align-items:center;gap:18px;
+  justify-content:center;pointer-events:none;
+}
+.spine__rail{position:relative;flex:1;width:1px;background:rgba(127,168,147,.35);}
+.spine__fill{position:absolute;inset:0 auto auto 0;width:1px;height:0;background:var(--brass);}
+.spine__label{
+  writing-mode:vertical-rl;font-family:var(--mincho);font-size:12px;
+  letter-spacing:.34em;color:var(--green-600);white-space:nowrap;
+  transition:opacity .4s var(--ease);
+}
+.spine__label.is-hidden{opacity:0;}
+@media (min-width:1180px){.spine{display:flex;}}
+
+/* ---------- ヘッダー ---------- */
+.hd{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:16px var(--pad);
+  transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease);
+}
+.hd.is-solid{background:rgba(12,42,36,.94);backdrop-filter:blur(10px);padding-block:11px;box-shadow:0 1px 0 rgba(127,168,147,.22);}
+.brand{display:flex;align-items:center;gap:11px;color:var(--paper);}
+.brand svg{width:30px;height:30px;flex:none;}
+.brand__ja{font-family:var(--mincho);font-weight:600;font-size:16px;letter-spacing:.14em;line-height:1;}
+.brand__en{display:block;font-family:var(--latin);font-size:10px;letter-spacing:.3em;color:var(--patina);margin-top:5px;}
+
+.nav{display:none;align-items:center;gap:clamp(18px,2.4vw,34px);}
+.nav a{color:var(--stone);font-size:12.5px;letter-spacing:.14em;position:relative;padding-block:6px;}
+.nav a span{display:block;font-family:var(--latin);font-size:9.5px;letter-spacing:.26em;color:var(--patina);margin-top:2px;text-transform:uppercase;}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--brass);transition:width .45s var(--ease);}
+.nav a:hover::after,.nav a:focus-visible::after{width:100%;}
+@media (min-width:900px){.nav{display:flex;} .burger{display:none;}}
+
+.burger{
+  width:44px;height:44px;border:1px solid rgba(231,228,218,.45);background:transparent;
+  border-radius:50%;display:grid;place-content:center;gap:5px;cursor:pointer;padding:0;
+}
+.burger i{display:block;width:17px;height:1px;background:var(--stone);transition:transform .4s var(--ease),opacity .3s;}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(3px) rotate(45deg);}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-3px) rotate(-45deg);}
+
+.drawer{
+  position:fixed;inset:0;z-index:55;background:var(--green-900);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+  padding:0 var(--pad);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+}
+.drawer.is-open{opacity:1;visibility:visible;}
+.drawer a{color:var(--stone);font-family:var(--mincho);font-size:22px;letter-spacing:.14em;
+  padding:14px 0;border-bottom:1px solid rgba(127,168,147,.22);display:flex;align-items:baseline;gap:14px;}
+.drawer a span{font-family:var(--latin);font-size:10.5px;letter-spacing:.26em;color:var(--brass-lt);}
+
+/* ---------- ヒーロー ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--green-900);}
+.hero__media{position:absolute;inset:0;}
+.hero__media img{width:100%;height:100%;object-fit:cover;opacity:.5;
+  transform:scale(1.08);animation:drift 26s ease-in-out infinite alternate;}
+@keyframes drift{to{transform:scale(1.16) translate3d(-1.5%,-1.5%,0);}}
+.hero__media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,42,36,.86) 0%,rgba(12,42,36,.55) 40%,rgba(12,42,36,.92) 100%),
+             radial-gradient(120% 80% at 15% 100%,rgba(12,42,36,.9),transparent 60%);
+}
+.hero__inner{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:120px var(--pad) 96px;
+}
+.hero__copy{display:flex;align-items:flex-start;gap:clamp(18px,3vw,40px);}
+.hero__ttl{
+  writing-mode:vertical-rl;font-family:var(--mincho);font-weight:800;
+  font-size:clamp(38px,7.4vw,72px);line-height:1.42;letter-spacing:.16em;
+  color:var(--paper);text-shadow:0 2px 30px rgba(0,0,0,.35);
+}
+.hero__ttl b{display:block;font-weight:800;}
+.hero__ttl b:last-child{color:var(--brass-lt);}
+.hero__side{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:20px;padding-top:8px;}
+.hero__eyebrow{font-family:var(--latin);font-size:11px;letter-spacing:.4em;color:var(--patina);text-transform:uppercase;}
+.hero__lead{font-size:13px;line-height:2.3;letter-spacing:.18em;color:rgba(231,228,218,.86);}
+.hero__scroll{
+  position:absolute;left:var(--pad);bottom:34px;display:flex;align-items:center;gap:12px;
+  font-family:var(--latin);font-size:10px;letter-spacing:.34em;color:var(--patina);
+}
+.hero__scroll i{display:block;width:54px;height:1px;background:rgba(127,168,147,.5);position:relative;overflow:hidden;}
+.hero__scroll i::after{content:"";position:absolute;inset:0;background:var(--brass);
+  animation:slide 2.6s var(--ease) infinite;}
+@keyframes slide{0%{transform:translateX(-100%);}60%,100%{transform:translateX(100%);}}
+@media (min-width:1180px){.hero__scroll{left:calc(var(--pad) + 40px);}}
+
+/* ---------- セクション共通 ---------- */
+.sec{padding-block:var(--gutter);}
+.sec--stone{background:var(--stone);}
+.sec--dark{background:var(--green-900);color:var(--stone);}
+.sec--paper{background:var(--paper);}
+
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(32px,5vw,58px);}
+.head__num{font-family:var(--latin);font-size:11px;letter-spacing:.3em;color:var(--brass);padding-top:6px;}
+.head__ja{font-family:var(--mincho);font-weight:600;font-size:clamp(21px,3vw,30px);letter-spacing:.16em;line-height:1.5;}
+.head__en{display:block;font-family:var(--latin);font-size:11px;letter-spacing:.32em;color:var(--ink-60);margin-top:8px;}
+.sec--dark .head__en{color:var(--patina);}
+.rule{height:1px;background:currentColor;opacity:.16;margin-block:clamp(34px,5vw,56px);}
+
+.lead{font-family:var(--mincho);font-weight:500;font-size:clamp(19px,2.7vw,27px);
+  line-height:2.15;letter-spacing:.12em;}
+.body{font-size:14.5px;line-height:2.35;letter-spacing:.06em;color:var(--ink-60);}
+.sec--dark .body{color:rgba(231,228,218,.72);}
+
+/* ---------- 理念 ---------- */
+.philo{display:grid;gap:clamp(34px,5vw,64px);}
+.philo__txt p+p{margin-top:1.6em;}
+.philo__word{
+  display:inline-flex;align-items:baseline;gap:12px;margin-bottom:26px;
+  padding:7px 16px;border:1px solid rgba(18,16,14,.16);border-radius:999px;
+}
+.philo__word b{font-family:var(--mincho);font-size:15px;letter-spacing:.2em;font-weight:600;}
+.philo__word span{font-family:var(--latin);font-size:10.5px;letter-spacing:.24em;color:var(--brass);}
+.philo__fig{position:relative;}
+.philo__fig img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+.philo__fig figcaption{
+  position:absolute;right:-10px;bottom:22px;writing-mode:vertical-rl;
+  font-family:var(--mincho);font-size:12px;letter-spacing:.3em;color:var(--paper);
+  background:var(--green-900);padding:16px 10px;
+}
+@media (min-width:860px){
+  .philo{grid-template-columns:1.05fr .82fr;align-items:center;}
+  .philo__fig{order:2;}
+}
+
+/* ---------- 事業内容 ---------- */
+.svc{display:grid;gap:1px;background:rgba(127,168,147,.24);border-block:1px solid rgba(127,168,147,.24);}
+.svc__item{background:var(--green-900);padding:clamp(28px,4vw,46px) clamp(20px,3vw,38px);
+  transition:background .5s var(--ease);}
+.svc__item:hover{background:var(--green-800);}
+.svc__label{font-family:var(--latin);font-size:10.5px;letter-spacing:.3em;color:var(--brass);}
+.svc__ttl{font-family:var(--mincho);font-weight:600;font-size:clamp(17px,2.2vw,21px);
+  letter-spacing:.12em;margin:14px 0 16px;color:var(--paper);line-height:1.7;}
+.svc__tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.svc__tags li{font-size:11px;letter-spacing:.1em;color:var(--patina);
+  border:1px solid rgba(127,168,147,.3);border-radius:2px;padding:4px 10px;}
+@media (min-width:720px){.svc{grid-template-columns:1fr 1fr;}}
+
+.svc__band{margin-top:clamp(40px,6vw,64px);position:relative;overflow:hidden;}
+.svc__band img{width:100%;height:clamp(180px,26vw,300px);object-fit:cover;opacity:.62;}
+.svc__band figcaption{
+  position:absolute;inset:auto 0 0 0;padding:clamp(18px,3vw,30px);
+  background:linear-gradient(0deg,rgba(12,42,36,.92),transparent);
+  font-family:var(--mincho);font-size:clamp(14px,2vw,18px);letter-spacing:.14em;color:var(--paper);
+}
+
+/* ---------- 姿勢（三文字） ---------- */
+.value{display:grid;gap:1px;background:rgba(18,16,14,.12);}
+.value__item{background:var(--stone);padding:clamp(30px,4.4vw,52px) clamp(22px,3vw,38px);
+  display:flex;gap:clamp(20px,3vw,34px);align-items:flex-start;}
+.value__kanji{
+  font-family:var(--mincho);font-weight:800;font-size:clamp(64px,10vw,104px);
+  line-height:.9;color:var(--green-900);flex:none;position:relative;
+}
+.value__kanji::after{content:"";position:absolute;left:50%;transform:translateX(-50%);
+  bottom:-16px;width:26px;height:2px;background:var(--brass);}
+.value__ttl{font-family:var(--mincho);font-weight:600;font-size:17px;letter-spacing:.2em;margin-bottom:14px;}
+.value__ttl small{display:block;font-family:var(--latin);font-size:10px;letter-spacing:.28em;color:var(--brass);margin-top:6px;}
+@media (min-width:900px){.value{grid-template-columns:repeat(3,1fr);}
+  .value__item{flex-direction:column;}}
+
+/* ---------- 領域 ---------- */
+.field{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,20px);}
+.field__cell{position:relative;overflow:hidden;background:var(--green-800);}
+.field__cell img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;
+  transition:transform 1.1s var(--ease),opacity .6s;opacity:.86;}
+.field__cell:hover img{transform:scale(1.06);opacity:1;}
+.field__cell figcaption{
+  position:absolute;left:0;bottom:0;padding:12px 14px;background:rgba(12,42,36,.88);
+  font-family:var(--mincho);font-size:13px;letter-spacing:.18em;color:var(--paper);
+}
+.field__cell figcaption em{display:block;font-family:var(--latin);font-style:normal;
+  font-size:9.5px;letter-spacing:.24em;color:var(--brass-lt);margin-top:3px;}
+@media (min-width:760px){.field{grid-template-columns:repeat(3,1fr);}
+  .field__cell:nth-child(1){grid-column:span 2;}
+  .field__cell:nth-child(1) img{aspect-ratio:2/1;}}
+
+/* ---------- 会社概要 ---------- */
+.company{display:grid;gap:clamp(30px,5vw,56px);}
+.tbl dl{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0;
+  border-bottom:1px solid rgba(18,16,14,.14);}
+.tbl dl:first-child{border-top:1px solid rgba(18,16,14,.14);}
+.tbl dt{font-family:var(--latin);font-size:11px;letter-spacing:.26em;color:var(--brass);padding-top:3px;}
+.tbl dd{font-size:14.5px;line-height:2.1;letter-spacing:.06em;}
+.tbl dd small{display:block;font-size:12.5px;color:var(--ink-60);letter-spacing:.04em;}
+@media (min-width:640px){.tbl dl{grid-template-columns:150px 1fr;gap:16px;}}
+.map{border:1px solid rgba(18,16,14,.16);overflow:hidden;background:var(--stone);}
+.map iframe{display:block;width:100%;height:clamp(240px,38vw,380px);border:0;filter:grayscale(.35) contrast(1.02);}
+.map figcaption{padding:12px 16px;font-size:12px;letter-spacing:.08em;color:var(--ink-60);
+  border-top:1px solid rgba(18,16,14,.12);}
+@media (min-width:960px){.company{grid-template-columns:1fr 1fr;align-items:start;}}
+
+/* ---------- クロージング ---------- */
+.close{background:var(--green-900);color:var(--stone);text-align:center;padding-block:clamp(70px,11vw,140px);}
+.close__ttl{font-family:var(--mincho);font-weight:600;font-size:clamp(22px,4.2vw,42px);
+  letter-spacing:.2em;line-height:1.9;color:var(--paper);}
+.close__ttl b{color:var(--brass-lt);font-weight:600;}
+.close__sub{margin-top:26px;font-size:13px;letter-spacing:.2em;color:var(--patina);}
+
+/* ---------- フッター ---------- */
+.ft{background:var(--green-900);color:var(--stone);border-top:1px solid rgba(127,168,147,.2);
+  padding:clamp(40px,6vw,64px) 0 30px;}
+.ft__top{display:grid;gap:30px;}
+.ft__addr{font-size:12.5px;line-height:2.1;letter-spacing:.08em;color:rgba(231,228,218,.72);margin-top:20px;}
+.ft__nav{display:flex;flex-wrap:wrap;gap:14px 26px;}
+.ft__nav a{font-size:12px;letter-spacing:.14em;color:rgba(231,228,218,.8);}
+.ft__nav a:hover{color:var(--brass-lt);}
+.ft__btm{margin-top:34px;padding-top:20px;border-top:1px solid rgba(127,168,147,.18);
+  display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;
+  font-family:var(--latin);font-size:10.5px;letter-spacing:.24em;color:var(--patina);}
+@media (min-width:800px){.ft__top{grid-template-columns:1.2fr 1fr;align-items:start;}
+  .ft__nav{justify-content:flex-end;}}
+
+/* ---------- 画像フォールバック ---------- */
+.img-fb{background:
+  repeating-linear-gradient(135deg,rgba(127,168,147,.18) 0 2px,transparent 2px 9px),
+  linear-gradient(160deg,var(--green-800),var(--green-900));}
+.img-fb img{opacity:0!important;}
+
+/* ---------- リビール ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.rv.is-in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .rv{opacity:1;transform:none;transition:none;}
+  .hero__media img{animation:none;transform:scale(1.02);}
+  .hero__scroll i::after{animation:none;}
+  *{transition-duration:.01ms!important;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 縦のスパイン -->
+<div class="spine" aria-hidden="true">
+  <div class="spine__label" id="spineLabel">神戸・御幸通</div>
+  <div class="spine__rail"><span class="spine__fill" id="spineFill"></span></div>
+</div>
+
+<!-- ヘッダー -->
+<header class="hd" id="hd">
+  <a class="brand" href="#top" aria-label="株式会社バクティ トップへ">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="15" cy="17" r="10" fill="none" stroke="#E7E4DA" stroke-width="1.4"/>
+      <circle cx="24" cy="8" r="3.2" fill="#B78A3A"/>
+    </svg>
+    <span>
+      <span class="brand__ja">株式会社バクティ</span>
+      <span class="brand__en">Bhakti Inc.</span>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="メインナビゲーション">
+    <a href="#philosophy">理念<span>Philosophy</span></a>
+    <a href="#service">事業内容<span>Service</span></a>
+    <a href="#value">姿勢<span>Value</span></a>
+    <a href="#field">領域<span>Field</span></a>
+    <a href="#company">会社概要<span>Company</span></a>
+  </nav>
+
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+
+<!-- ドロワー -->
+<nav class="drawer" id="drawer" aria-label="モバイルナビゲーション">
+  <a href="#philosophy">理念<span>Philosophy</span></a>
+  <a href="#service">事業内容<span>Service</span></a>
+  <a href="#value">姿勢<span>Value</span></a>
+  <a href="#field">領域<span>Field</span></a>
+  <a href="#company">会社概要<span>Company</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- ヒーロー -->
+  <section class="hero" data-spine="神戸・御幸通">
+    <div class="hero__media">
+      <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1920&q=80"
+           alt="夜の港町に灯る街明かり">
+    </div>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <div class="hero__side rv">
+          <span class="hero__eyebrow">Bhakti Inc. — Advertising Agency, Kobe</span>
+          <p class="hero__lead">サンスクリット語で「献身」。<br>社名に選んだその一語を、<br>私たちは仕事のやり方そのものにしました。</p>
+        </div>
+        <h1 class="hero__ttl rv">
+          <b>広告は、</b>
+          <b>献身である。</b>
+        </h1>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><i></i>Scroll</div>
+  </section>
+
+  <!-- 理念 -->
+  <section class="sec sec--paper anchor" id="philosophy" data-spine="理念">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="head__num">01</span>
+        <h2 class="head__ja">尽くしたぶんだけ、届く。<span class="head__en">Philosophy</span></h2>
+      </div>
+
+      <div class="philo">
+        <div class="philo__txt rv">
+          <span class="philo__word"><b>バクティ／bhakti</b><span>Devotion</span></span>
+          <p class="lead">広告に、魔法はありません。<br>あるのは、商品を誰よりも深く知ろうとする姿勢と、届けたい相手を想い続ける時間だけです。</p>
+          <p class="body" style="margin-top:2em;">
+            私たちは、預かった予算を「使う」のではなく「働かせる」ために動きます。媒体の担当者に会い、店頭に立ち、実際に買ったお客さまの声を聞く。数字の裏側にある人の気持ちまで確かめてから、はじめて出稿を決めます。
+          </p>
+          <p class="body">
+            神戸・御幸通の一室から、関西の事業者の皆さまとご一緒してきました。派手さより、続くこと。うまいことを言うより、ちゃんと売れること。バクティという社名は、その約束のかわりです。
+          </p>
+        </div>
+
+        <figure class="philo__fig rv">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80"
+               alt="打ち合わせを重ねるチームの様子">
+          <figcaption>深く、長く、尽くす</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 事業内容 -->
+  <section class="sec sec--dark anchor" id="service" data-spine="事業内容">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="head__num">02</span>
+        <h2 class="head__ja">媒体を売らない、成果を持ち帰る。<span class="head__en">Service</span></h2>
+      </div>
+
+      <div class="svc">
+        <div class="svc__item rv">
+          <span class="svc__label">Media planning</span>
+          <h3 class="svc__ttl">広告出稿・メディアプランニング</h3>
+          <p class="body">テレビ、ラジオ、新聞、交通、屋外、Web。手持ちの媒体から選ぶのではなく、達成したい数字から逆算して組み立てます。出稿しないほうがよい場面では、そうお伝えします。</p>
+          <ul class="svc__tags"><li>マス媒体</li><li>交通・屋外</li><li>折込・ポスティング</li><li>媒体交渉</li></ul>
+        </div>
+
+        <div class="svc__item rv">
+          <span class="svc__label">Creative</span>
+          <h3 class="svc__ttl">クリエイティブ制作</h3>
+          <p class="body">コピー、グラフィック、映像、Webサイト。伝えたいことを、受け手のことばに翻訳する工程です。社内ディレクターが企画から納品まで一貫して担当します。</p>
+          <ul class="svc__tags"><li>コピーライティング</li><li>撮影・映像</li><li>Web制作</li><li>印刷物</li></ul>
+        </div>
+
+        <div class="svc__item rv">
+          <span class="svc__label">Digital</span>
+          <h3 class="svc__ttl">デジタルマーケティング</h3>
+          <p class="body">運用型広告、SNS、MEO、アクセス解析。出稿して終わりにせず、毎日の数字を見ながら少しずつ整えます。レポートは、次の打ち手が書いてあるものだけをお渡しします。</p>
+          <ul class="svc__tags"><li>リスティング</li><li>SNS運用</li><li>動画広告</li><li>効果測定</li></ul>
+        </div>
+
+        <div class="svc__item rv">
+          <span class="svc__label">Branding</span>
+          <h3 class="svc__ttl">ブランディング・販促企画</h3>
+          <p class="body">名前、ロゴ、看板、パッケージ、店頭什器。広告費をかけ続けなくても選ばれるための土台をつくります。長く効くものほど、地味な作業から生まれます。</p>
+          <ul class="svc__tags"><li>VI設計</li><li>ネーミング</li><li>店頭・サイン</li><li>販促ツール</li></ul>
+        </div>
+      </div>
+
+      <figure class="svc__band rv">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80"
+             alt="広告の効果を数値で確認する作業風景">
+        <figcaption>企画から出稿、運用、検証まで。ひとつの窓口で受け持ちます。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 姿勢 -->
+  <section class="sec sec--stone anchor" id="value" data-spine="姿勢">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="head__num">03</span>
+        <h2 class="head__ja">私たちが、崩さない三つ。<span class="head__en">Value</span></h2>
+      </div>
+
+      <div class="value">
+        <div class="value__item rv">
+          <div class="value__kanji" aria-hidden="true">献</div>
+          <div>
+            <h3 class="value__ttl">依頼の外側まで考える<small>Devotion</small></h3>
+            <p class="body">頼まれた広告をつくるだけなら、代理店である意味がありません。売り場、価格、接客。成果を左右することは、担当外でも遠慮なくお伝えします。</p>
+          </div>
+        </div>
+
+        <div class="value__item rv">
+          <div class="value__kanji" aria-hidden="true">誠</div>
+          <div>
+            <h3 class="value__ttl">できないことは、そう言う<small>Honesty</small></h3>
+            <p class="body">効果が見込めない出稿を、受注のために勧めることはしません。費用の内訳も、うまくいかなかった結果も、そのままお見せします。</p>
+          </div>
+        </div>
+
+        <div class="value__item rv">
+          <div class="value__kanji" aria-hidden="true">続</div>
+          <div>
+            <h3 class="value__ttl">出したあとに、通う<small>Continuity</small></h3>
+            <p class="body">広告は出した瞬間が終わりではなく、始まりです。反応を見て、直して、また出す。この往復に付き合い続けることを、私たちの仕事と考えています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 領域 -->
+  <section class="sec sec--paper anchor" id="field" data-spine="領域">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="head__num">04</span>
+        <h2 class="head__ja">お手伝いしている業種。<span class="head__en">Field</span></h2>
+      </div>
+
+      <div class="field">
+        <figure class="field__cell rv">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80" alt="飲食店の料理">
+          <figcaption>飲食・食品<em>Food</em></figcaption>
+        </figure>
+        <figure class="field__cell rv">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="小売店の店内">
+          <figcaption>小売・店舗<em>Retail</em></figcaption>
+        </figure>
+        <figure class="field__cell rv">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="医療機関の様子">
+          <figcaption>医療・クリニック<em>Medical</em></figcaption>
+        </figure>
+        <figure class="field__cell rv">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="住宅と不動産">
+          <figcaption>不動産・住宅<em>Housing</em></figcaption>
+        </figure>
+        <figure class="field__cell rv">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="学びの場">
+          <figcaption>教育・スクール<em>Education</em></figcaption>
+        </figure>
+        <figure class="field__cell rv">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="オフィスビル">
+          <figcaption>BtoB・製造<em>Business</em></figcaption>
+        </figure>
+      </div>
+
+      <p class="body rv" style="margin-top:clamp(24px,4vw,40px);max-width:52em;">
+        地域に根ざした一店舗の販促から、全国に向けたキャンペーンまで。<br>規模の大小にかかわらず、同じ密度でお付き合いしています。
+      </p>
+    </div>
+  </section>
+
+  <!-- 会社概要 -->
+  <section class="sec sec--stone anchor" id="company" data-spine="会社概要">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="head__num">05</span>
+        <h2 class="head__ja">会社概要<span class="head__en">Company</span></h2>
+      </div>
+
+      <div class="company">
+        <div class="tbl rv">
+          <dl><dt>Name</dt><dd>株式会社バクティ<small>Bhakti Inc.</small></dd></dl>
+          <dl><dt>Representative</dt><dd>代表取締役　岡島 由武</dd></dl>
+          <dl><dt>Address</dt><dd>〒651-0087<br>兵庫県神戸市中央区御幸通4丁目2-27<br>Kpm御幸ビル1F</dd></dl>
+          <dl><dt>Business</dt><dd>広告代理店業<small>広告の企画・制作／メディアプランニング／デジタルマーケティング支援／ブランディング・販促企画</small></dd></dl>
+          <dl><dt>Access</dt><dd>最寄駅　各線 三宮駅</dd></dl>
+        </div>
+
+        <figure class="map rv">
+          <iframe
+            src="https://maps.google.com/maps?q=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BE%A1%E5%B9%B8%E9%80%9A4%E4%B8%81%E7%9B%AE2-27&output=embed&hl=ja"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="株式会社バクティ 所在地の地図"></iframe>
+          <figcaption>兵庫県神戸市中央区御幸通4丁目2-27　Kpm御幸ビル1F</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- クロージング -->
+  <section class="close">
+    <div class="wrap">
+      <p class="close__ttl rv">その商品を、<br>いちばん好きな会社で<b>ありたい。</b></p>
+      <p class="close__sub rv">株式会社バクティ／神戸・御幸通</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- フッター -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__top">
+      <div>
+        <a class="brand" href="#top" aria-label="株式会社バクティ トップへ">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="15" cy="17" r="10" fill="none" stroke="#E7E4DA" stroke-width="1.4"/>
+            <circle cx="24" cy="8" r="3.2" fill="#B78A3A"/>
+          </svg>
+          <span>
+            <span class="brand__ja">株式会社バクティ</span>
+            <span class="brand__en">Bhakti Inc.</span>
+          </span>
+        </a>
+        <p class="ft__addr">〒651-0087　兵庫県神戸市中央区御幸通4丁目2-27　Kpm御幸ビル1F<br>代表取締役　岡島 由武</p>
+      </div>
+
+      <nav class="ft__nav" aria-label="フッターナビゲーション">
+        <a href="#philosophy">理念</a>
+        <a href="#service">事業内容</a>
+        <a href="#value">姿勢</a>
+        <a href="#field">領域</a>
+        <a href="#company">会社概要</a>
+      </nav>
+    </div>
+
+    <div class="ft__btm">
+      <span>&copy; <span id="yr">2026</span> Bhakti Inc.</span>
+      <span>Advertising Agency — Kobe, Japan</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"株式会社バクティ",
+  "alternateName":"Bhakti Inc.",
+  "description":"兵庫県神戸市中央区の広告代理店。広告出稿・メディアプランニング、クリエイティブ制作、デジタルマーケティング、ブランディングを手がけます。",
+  "address":{
+    "@type":"PostalAddress",
+    "postalCode":"651-0087",
+    "addressRegion":"兵庫県",
+    "addressLocality":"神戸市中央区",
+    "streetAddress":"御幸通4丁目2-27 Kpm御幸ビル1F",
+    "addressCountry":"JP"
+  },
+  "employee":{"@type":"Person","name":"岡島 由武","jobTitle":"代表取締役"}
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 年表示 */
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ヘッダーの状態 */
+  var hd = document.getElementById("hd");
+  function onScroll(){
+    hd.classList.toggle("is-solid", window.scrollY > 40);
+    updateSpine();
+  }
+
+  /* ドロワー */
+  var burger = document.getElementById("burger");
+  var drawer = document.getElementById("drawer");
+  function setDrawer(open){
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    drawer.classList.toggle("is-open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function(){
+    setDrawer(burger.getAttribute("aria-expanded") !== "true");
+  });
+  drawer.addEventListener("click", function(e){
+    if (e.target.closest("a")) setDrawer(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") setDrawer(false);
+  });
+
+  /* スクロールリビール */
+  var items = document.querySelectorAll(".rv");
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function(el){ el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var sibs = Array.prototype.slice.call(en.target.parentNode.children).filter(function(n){
+          return n.classList && n.classList.contains("rv");
+        });
+        var i = Math.max(0, sibs.indexOf(en.target));
+        en.target.style.transitionDelay = Math.min(i * 110, 440) + "ms";
+        en.target.classList.add("is-in");
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* 縦スパイン：進捗と現在地 */
+  var fill = document.getElementById("spineFill");
+  var label = document.getElementById("spineLabel");
+  var marks = Array.prototype.slice.call(document.querySelectorAll("[data-spine]"));
+  var current = "";
+  function updateSpine(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    fill.style.height = (p * 100) + "%";
+
+    var mid = window.scrollY + window.innerHeight * 0.4, name = marks[0].dataset.spine;
+    marks.forEach(function(s){ if (s.offsetTop <= mid) name = s.dataset.spine; });
+    if (name !== current){
+      current = name;
+      label.classList.add("is-hidden");
+      setTimeout(function(){ label.textContent = name; label.classList.remove("is-hidden"); }, 220);
+    }
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){ onScroll(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener("resize", updateSpine, { passive: true });
+  onScroll();
+
+  /* 画像が読み込めない場合の代替表示 */
+  document.querySelectorAll("img").forEach(function(img){
+    img.addEventListener("error", function(){
+      var box = img.closest(".field__cell, .philo__fig, .svc__band, .hero__media") || img.parentNode;
+      box.classList.add("img-fb");
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
